@@ -35,12 +35,14 @@ request-time logic must be merged into it, never attached as a second
 
 1. 301s `www.` to the apex.
 2. 301s `/admin` to `/admin/`, which otherwise renders a blank page (no SPA route matches).
-3. Rewrites any URI ending in `/` to `<uri>index.html`.
+3. Rewrites any URI ending in `/` to `<uri>index.html`, and any URI whose last segment has
+   no file extension to `<uri>/index.html`.
 
 Rule 3 is what makes `/admin/` work. `default_root_object` applies *only* to the
 distribution root, so `/admin/` asks S3 for the key `admin/`, 404s, and
-`custom_error_response` serves `/index.html` at 200 — the SPA, not the CMS. Paths
-without a trailing slash are untouched so `/blog/<slug>` still falls through to the SPA.
+`custom_error_response` serves `/index.html` at 200 — the home page, not the CMS. It is also
+what serves `/blog/<slug>` from its own prerendered file; without it crawlers would get the
+home page's HTML for every post.
 
 Because of that 404→200 fallback **every path returns HTTP 200**, so a status code proves
 nothing about routing — check the response *body*. The function stays on
@@ -49,6 +51,18 @@ nothing about routing — check the response *body*. The function stays on
 ## Architecture
 
 Vite + React 18 + TypeScript + Tailwind. Three routes in `src/App.tsx`: `/` (`src/pages/Home.tsx`, a stack of section components from `src/components/`), `/blog` (`src/pages/BlogIndex.tsx`, every post) and `/blog/:slug` (`src/pages/BlogPost.tsx`).
+
+**Every page is prerendered.** `vite-plugins/prerender.ts` runs at the end of `vite build` and
+writes `dist/<route>/index.html` for `/`, `/blog` and each published post, with the page's
+real text and its own title, description, canonical URL and share tags, plus `sitemap.xml`.
+Most AI crawlers and link previews never run JavaScript, so that HTML is all they see.
+`src/main.tsx` hydrates it. Two things follow:
+
+- A new route needs an entry in `src/data/seo.ts` (`routes` and `metaFor`) as well as `App.tsx`,
+  or it gets no HTML of its own. Page titles and descriptions live there, not in `index.html`.
+- Components run in Node during the build, so don't touch `window` or `document` while
+  rendering — only in effects and event handlers. What renders first must also match in the
+  browser, so nothing that depends on the time, the screen or randomness.
 
 **Blog content lives in `content/blog/*.md`** — markdown with YAML frontmatter, edited through Decap CMS (see below) or by hand. `scripts/generate-posts.mjs` validates it and compiles it to `src/data/posts.generated.json`; `src/data/posts.ts` wraps that JSON and still exports `posts` and `getPost(slug)`, so the components are unchanged from the hardcoded-array days.
 
