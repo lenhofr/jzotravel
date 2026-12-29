@@ -25,6 +25,7 @@ export function structuredDataFor(route: string): object {
       image: urlFor('/og-image.png'),
       email: 'Matthew.cuntz@fora.travel',
       areaServed: 'Worldwide',
+      founder: { '@id': PERSON },
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'Trip planning',
