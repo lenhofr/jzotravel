@@ -29,13 +29,14 @@ it — adding a second `function_association` fails at apply time. In order:
 1. 301 `www.` → apex.
 2. 301 `/admin` → `/admin/`. Without this the URL falls through the 404 handler
    to `index.html` and the SPA renders a blank page, since no route matches.
-3. Rewrite any URI ending in `/` to `<uri>index.html`.
+3. Rewrite any URI ending in `/` to `<uri>index.html`, and any URI whose last segment
+   has no file extension to `<uri>/index.html`.
 
 Step 3 is what makes the CMS at `/admin/` work at all. `default_root_object`
 applies **only to the distribution root**, so `/admin/` asks S3 for the key
 `admin/`, 404s, and `custom_error_response` serves `/index.html` at 200 — the
-travel site, not the CMS. URIs without a trailing slash are left alone so
-`/blog/<slug>` still falls through to the SPA.
+travel site, not the CMS. It also serves `/blog/<slug>` from that post's own
+prerendered `blog/<slug>/index.html`.
 
 The function is on `cloudfront-js-1.0`, which does not reliably provide
 `String.prototype.endsWith` — use `uri.slice(-1) === '/'` instead.

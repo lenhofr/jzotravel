@@ -76,10 +76,15 @@ function handler(event) {
   // request for '/admin/' asks S3 for the key 'admin/', 404s, and is served
   // index.html at 200 by custom_error_response — meaning /admin/ renders the
   // travel site instead of the CMS. Map any directory-style URI onto its
-  // index.html. Paths without a trailing slash are left alone so client-side
-  // routes like /blog/<slug> still fall through to the SPA.
+  // index.html.
+  //
+  // Pages are prerendered to <route>/index.html, so /blog/<slug> (no slash, no
+  // file extension) needs the same mapping or it would be served the home
+  // page's HTML. An unknown URL still 404s in S3 and gets the home page's file.
   if (uri.slice(-1) === '/') {
     request.uri = uri + 'index.html';
+  } else if (uri.slice(uri.lastIndexOf('/')).indexOf('.') === -1) {
+    request.uri = uri + '/index.html';
   }
 
   return request;

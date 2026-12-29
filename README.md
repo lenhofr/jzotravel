@@ -1,7 +1,7 @@
 # jzotravel
 
 Marketing and blog site for **JZO Travel**, a boutique travel advisor (Fora).
-Static React SPA — Vite + React 18 + TypeScript + Tailwind, hosted on S3 behind
+Prerendered React app — Vite + React 18 + TypeScript + Tailwind, hosted on S3 behind
 CloudFront. No backend and no database.
 
 Live at **https://jzotravel.world**.
@@ -91,6 +91,11 @@ media library, since that pane can delete files.
 
 Pushing to `main` deploys. GitHub Actions runs `terraform apply`, builds, syncs
 `dist/` to S3, and invalidates CloudFront. Work on a branch and merge via PR.
+
+Every page and published post is written to its own HTML file at build time, with
+its text and its own title, by `vite-plugins/prerender.ts`. That is what search
+engines, AI assistants and link previews read. Page titles and descriptions are in
+`src/data/seo.ts`; a post uses its own title and excerpt.
 
 `/admin/` resolves only because of the directory-index rewrite in the CloudFront
 viewer-request function — `default_root_object` applies only to the distribution

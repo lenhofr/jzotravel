@@ -1,0 +1,8 @@
+# Every crawler is welcome, AI search included. One group on purpose: a crawler
+# obeys only the most specific group naming it, so a separate group for one bot
+# would have to repeat the rule below.
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://jzotravel.world/sitemap.xml
