@@ -17,12 +17,6 @@ export default function Contact() {
         >
           Start Planning Your Trip
         </a>
-        <p className="text-slate-600 text-sm mt-6">
-          Or email us at{' '}
-          <a href="mailto:Matthew.cuntz@fora.travel" className="text-jzo-gold-light hover:text-jzo-gold transition-colors">
-            Matthew.cuntz@fora.travel
-          </a>
-        </p>
       </div>
     </section>
   )

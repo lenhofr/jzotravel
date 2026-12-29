@@ -23,7 +23,6 @@ export function structuredDataFor(route: string): object {
       description: metaFor('/')?.description,
       logo: urlFor('/icon-512.png'),
       image: urlFor('/og-image.png'),
-      email: 'Matthew.cuntz@fora.travel',
       areaServed: 'Worldwide',
       founder: { '@id': PERSON },
       contactPoint: {
@@ -31,7 +30,6 @@ export function structuredDataFor(route: string): object {
         contactType: 'Trip planning',
         // The intake form. Not in sameAs, which is for profile pages.
         url: 'https://secure.foratravel.com/intake/dzqwAD2mHi',
-        email: 'Matthew.cuntz@fora.travel',
       },
     },
     {
