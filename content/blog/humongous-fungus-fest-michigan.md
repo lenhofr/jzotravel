@@ -2,6 +2,7 @@
 title: "The World's (Maybe) Largest Living Organism Has Its Own Festival, and It's Magnificent"
 slug: "humongous-fungus-fest-michigan"
 date: 2026-07-01
+updated: 2026-12-29
 tag: "Michigan"
 excerpt: "Beneath 37 acres of Michigan's Upper Peninsula lives a 400-ton, 2,000-year-old fungus, and every summer Crystal Falls throws it a party."
 image: "/images/blog/pictured-rocks.webp"
@@ -18,13 +19,13 @@ First discovered in 1988, a team of scientists studying tree pathogens for the N
 
 Every summer, the town of Crystal Falls throws a weekend festival in its honor: the Humongous Fungus Fest. It's a unique, funny, and educational way to spend the weekend, and it doesn't hurt that it's set in some of the most beautiful lake and forest country in America.
 
-This year's festival is July 31 through August 1 in Crystal Falls, Michigan.
+The next festival is Friday, August 6 and Saturday, August 7, 2027 in Crystal Falls, Michigan. The parade is Friday night, and the vendor village and cookoffs are on Saturday. Check the [festival page](https://ironcountylodging.com/fungus-fest/) for the full schedule before you go.
 
-The Humongous Fungus Parade rolls down Superior Avenue Friday afternoon at 5:00 p.m., featuring floats competing for the Best Fungus Float prize (sponsored by the Crystal Falls Business Association). The theme changes every year (this year's is Spore-tacular), but the enthusiasm doesn't.
+The Humongous Fungus Parade rolls down Superior Avenue on Friday night, featuring floats competing for the Best Fungus Float prize (sponsored by the Crystal Falls Business Association). The theme changes every year (2026's was Spore-tacular), but the enthusiasm doesn't.
 
 The Fungus Fest Cook-Off hosted by the Harbour House Museum is one of the highlights: local contestants compete with mushroom-centric appetizers, side dishes, or main dishes judged on taste, creativity, and presentation. The Humongous Pizza, 10 feet by 10 feet, is made with actual mushrooms from the colony and is declared by Crystal Falls to be the world's largest mushroom pizza.
 
-The weekend festival also includes a soap box derby, live music, a BBQ contest, and arts and crafts vendors, so it's best enjoyed without much of a plan.
+The weekend festival also includes a soap box derby, a street dance, live music, a BBQ contest, and arts and crafts vendors, so it's best enjoyed without much of a plan.
 
 If you haven't visited the Upper Peninsula, this festival is a wonderful excuse to venture that way. Crystal Falls sits in the heart of Michigan's Upper Peninsula, one of the most dramatically underrated regions in American travel. The UP is a land of clean lakes, dense forests, waterfalls, copper mining history, Finnish culture, and a fierce local identity that's been forged by isolation and harsh winters. If that kind of natural beauty and culture isn't already calling you, should I mention the pasties? They're a meat-filled pastry of Cornish origin that dominates the regional food scene thanks in part to their history of sustaining the lumberjacks and copper miners.
 
@@ -44,4 +45,4 @@ What to Bring: Insect repellent (the mosquitoes and black flies in the UP are no
 
 The Humongous Fungus Fest works because it doesn't take itself too seriously, but it's completely earnest about celebrating something extraordinary. A festival built around a 2,000-year-old organism quietly living beneath your feet while you eat mushroom pizza and watch a soap box derby is the kind of experience that only exists in certain very specific small American towns. This is the kind of festival worth crossing some state lines to see.
 
-Details are available at crystalfallsmi.com and ironcountylodging.com.
+Details are available at crystalfallsmi.com and [ironcountylodging.com](https://ironcountylodging.com/fungus-fest/). Want a booth of your own? Vendor sign-up closes July 1, 2027, and the details are in the [vendor announcement](https://www.facebook.com/humongousfungusfest/posts/its-happening-humongous-fungus-fest-vendor-village-2027-is-open-saturday-august/1477464474528656/).
