@@ -3,7 +3,7 @@ export const AUTHOR = {
   name: 'Matt Cuntz',
   role: 'Travel advisor, JZO Travel',
   jobTitle: 'Travel advisor',
-  bio: 'Matt is a travel advisor at JZO Travel. He loves travel, his partner and his dog, Olive. He has lots of friends, is loved by all of them, and is always willing to lend a helping hand.',
+  bio: "Matt plans every trip as if it were for a friend, and he has plenty of those. He's always the first to lend a hand, and he brings that same care to the trips he plans at JZO Travel. When he's not working on someone's next getaway, he's happiest exploring somewhere new with his partner or spending time with his dog, Olive.",
   /** Where the bio is on the home page (components/About.tsx). */
   anchor: 'matt-cuntz',
 }
