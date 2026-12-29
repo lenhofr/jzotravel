@@ -18,6 +18,8 @@ export interface Post {
   imageAlt: string
   /** ISO calendar date, e.g. "2026-07-01". Use formatPostDate() to display it. */
   date: string
+  /** ISO date of the last real change to what the post says. Absent: none since `date`. */
+  updated?: string
   /** Markdown, rendered by react-markdown */
   body: string
   /** Line shown above the Start Planning button at the end of the post */

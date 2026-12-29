@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { build, type Plugin, type ResolvedConfig } from 'vite'
 import { posts } from '../src/data/posts'
 import { metaFor, routes, urlFor, type PageMeta } from '../src/data/seo'
+import { structuredDataFor } from '../src/data/structured-data'
 
 /**
  * Many crawlers (link previews, most AI crawlers) read the raw HTML and never
@@ -31,6 +32,8 @@ function metaTags(meta: PageMeta, route: string): string {
   const image = urlFor(meta.image ?? '/og-image.png')
   const title = escape(meta.title)
   const description = escape(meta.description)
+  // "<" escaped, so text in a post can't end the script.
+  const jsonLd = JSON.stringify(structuredDataFor(route)).replace(/</g, '\\u003c')
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
@@ -52,6 +55,7 @@ function metaTags(meta: PageMeta, route: string): string {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${escape(image)}" />`,
+    `<script type="application/ld+json">${jsonLd}</script>`,
   ]
     .map(tag => `    ${tag}`)
     .join('\n')
@@ -82,7 +86,7 @@ async function loadRenderer(config: ResolvedConfig): Promise<(route: string) => 
 function sitemap(): string {
   const entries = routes.map(route => {
     const post = posts.find(p => `/blog/${p.slug}` === route)
-    return `  <url><loc>${urlFor(route)}</loc>${post ? `<lastmod>${post.date}</lastmod>` : ''}</url>`
+    return `  <url><loc>${urlFor(route)}</loc>${post ? `<lastmod>${post.updated ?? post.date}</lastmod>` : ''}</url>`
   })
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

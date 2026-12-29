@@ -90,6 +90,21 @@ collections:
           Sorts the blog, newest first. Only the month and year are displayed,
           as 'July 2026' — but the day still decides the order within a month.
 
+      - label: "Last updated"
+        name: "updated"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+        required: false
+        # Without this, Decap fills in today for every new post.
+        default: ""
+        hint: >-
+          Set this when you change what a post says, such as next year's dates
+          or a new price. Leave it alone for typos: readers and search engines
+          take it to mean the facts were checked again.
+
       - label: "Region"
         name: "tag"
         widget: "string"

@@ -60,13 +60,16 @@ Most AI crawlers and link previews never run JavaScript, so that HTML is all the
 
 - A new route needs an entry in `src/data/seo.ts` (`routes` and `metaFor`) as well as `App.tsx`,
   or it gets no HTML of its own. Page titles and descriptions live there, not in `index.html`.
+- `src/data/structured-data.ts` adds each page's schema.org data (JZO Travel, the author, and a
+  post's dates). State only what the site itself says. The author's name and bio are in
+  `src/data/author.ts`; the CMS preview in `public/admin/index.html` repeats the name.
 - Components run in Node during the build, so don't touch `window` or `document` while
   rendering — only in effects and event handlers. What renders first must also match in the
   browser, so nothing that depends on the time, the screen or randomness.
 
 **Blog content lives in `content/blog/*.md`** — markdown with YAML frontmatter, edited through Decap CMS (see below) or by hand. `scripts/generate-posts.mjs` validates it and compiles it to `src/data/posts.generated.json`; `src/data/posts.ts` wraps that JSON and still exports `posts` and `getPost(slug)`, so the components are unchanged from the hardcoded-array days.
 
-Frontmatter fields: `slug`, `tag` (region, e.g. "Michigan" — free text), `title`, `excerpt`, `image`, `imageAlt`, `date` (**ISO**, e.g. `2026-07-01`), optional `cta` (the line above the "Start Planning" button), and `draft`. The body is the markdown after the frontmatter, rendered by `react-markdown` with `@tailwindcss/typography` — so headings, bold, links and lists work.
+Frontmatter fields: `slug`, `tag` (region, e.g. "Michigan" — free text), `title`, `excerpt`, `image`, `imageAlt`, `date` (**ISO**, e.g. `2026-07-01`), optional `cta` (the line above the "Start Planning" button), optional `updated` (ISO, for a real change to what the post says; shown as "Last updated"), and `draft`. The body is the markdown after the frontmatter, rendered by `react-markdown` with `@tailwindcss/typography` — so headings, bold, links and lists work.
 
 `date` is stored ISO and displayed via `formatPostDate()` as "July 2026". Only month and year show, but the **day still decides ordering within a month** — the two June 2026 Seville posts carry `2026-06-02` and `2026-06-01` purely to hold their original relative order.
 
