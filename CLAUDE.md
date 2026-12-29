@@ -75,7 +75,7 @@ Frontmatter fields: `slug`, `tag` (region, e.g. "Michigan" — free text), `titl
 
 `BlogTeaser.tsx` shows the 3 newest posts on the home page plus a "View all stories" link; `/blog` lists them all. Both render the shared `PostCard.tsx`, so the two grids cannot drift apart. Every card links — the old "Coming Soon" state for bodiless posts is gone, and the generator now rejects an empty body.
 
-The Fora travel intake form URL (`https://secure.foratravel.com/intake/dzqwAD2mHi`) is the CTA target, hardcoded in `Hero.tsx`, `Nav.tsx`, `Contact.tsx`, and `BlogPost.tsx`.
+The Fora travel intake form URL (`https://secure.foratravel.com/intake/dzqwAD2mHi`) is the CTA target, hardcoded in `Hero.tsx`, `Nav.tsx`, `Contact.tsx`, `BlogPost.tsx` and `src/data/structured-data.ts`.
 
 Brand theme is in `tailwind.config.js`: `jzo-navy`/`jzo-gold` colors, `font-serif` = Playfair Display, `font-sans` = Inter.
 
