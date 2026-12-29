@@ -84,7 +84,7 @@ export default function BlogPost() {
         </div>
 
         <div className="mt-16">
-          <AuthorBio id="author" label="Written by" />
+          <AuthorBio />
         </div>
 
         {/* CTA */}

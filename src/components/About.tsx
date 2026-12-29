@@ -1,5 +1,4 @@
 import { AUTHOR } from '../data/author'
-import AuthorBio from './AuthorBio'
 
 export default function About() {
   return (
@@ -24,9 +23,6 @@ export default function About() {
             When we're not planning your next adventure, you'll find us somewhere in the world with
             a notebook in hand and a pug in tow, scouting the next perfect spot.
           </p>
-          <div className="mt-10">
-            <AuthorBio id={AUTHOR.anchor} label="Meet Matt" />
-          </div>
         </div>
 
         <div className="relative">
@@ -37,6 +33,13 @@ export default function About() {
           />
           <div className="absolute -bottom-5 -left-5 w-48 h-32 bg-jzo-gold -z-10" />
         </div>
+      </div>
+
+      <div id={AUTHOR.anchor} className="scroll-mt-24 max-w-2xl mx-auto px-6 mt-24 text-center">
+        <div className="w-12 h-px bg-jzo-gold mx-auto mb-10" />
+        <h3 className="font-serif text-3xl text-slate-900 mb-2">{`Meet ${AUTHOR.name}`}</h3>
+        <p className="text-jzo-gold text-xs font-medium tracking-[0.3em] uppercase mb-6">{AUTHOR.jobTitle}</p>
+        <p className="text-slate-600 text-lg leading-relaxed">{AUTHOR.bio}</p>
       </div>
     </section>
   )
