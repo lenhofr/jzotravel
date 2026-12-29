@@ -1,5 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import AuthorBio from '../components/AuthorBio'
+import { AUTHOR } from '../data/author'
 import { getPost, formatPostDate } from '../data/posts'
 
 /**
@@ -53,7 +55,20 @@ export default function BlogPost() {
           <div className="max-w-4xl mx-auto px-6 pb-12 w-full">
             <p className="text-jzo-gold text-xs font-medium tracking-[0.3em] uppercase mb-3">{post.tag}</p>
             <h1 className="font-serif text-4xl md:text-5xl text-white leading-tight max-w-2xl">{post.title}</h1>
-            <p className="text-white/60 text-sm mt-3">{formatPostDate(post.date)}</p>
+            <p className="text-white/80 text-sm mt-3">
+              By{' '}
+              <a href="#author" rel="author" className="underline underline-offset-4 hover:text-white">
+                {AUTHOR.name}
+              </a>
+              {' · '}
+              <time dateTime={post.date}>{`Published ${formatPostDate(post.date)}`}</time>
+              {post.updated && (
+                <>
+                  {' · '}
+                  <time dateTime={post.updated}>{`Last updated ${formatPostDate(post.updated)}`}</time>
+                </>
+              )}
+            </p>
           </div>
         </div>
       </div>
@@ -68,10 +83,14 @@ export default function BlogPost() {
           <ReactMarkdown>{post.body}</ReactMarkdown>
         </div>
 
+        <div className="mt-16">
+          <AuthorBio id="author" label="Written by" />
+        </div>
+
         {/* CTA */}
         <div className="mt-16 pt-12 border-t border-stone-100 text-center">
           <p className="font-serif text-2xl text-slate-900 mb-3">Ready to see it for yourself?</p>
-          <p className="text-slate-500 mb-8">{post.cta ?? 'Let us plan your next itinerary — every detail handled.'}</p>
+          <p className="text-slate-500 mb-8">{post.cta ?? 'Let us plan your next itinerary, with every detail handled.'}</p>
           <a
             href="https://secure.foratravel.com/intake/dzqwAD2mHi"
             target="_blank"

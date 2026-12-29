@@ -6,7 +6,7 @@ const services = [
       </svg>
     ),
     title: 'Custom Itineraries',
-    description: 'Every trip is built from scratch around your interests, pace, and budget. No templates, no shortcuts.',
+    description: 'Every trip is built from scratch around your interests, pace, and budget.',
   },
   {
     icon: (
@@ -15,7 +15,7 @@ const services = [
       </svg>
     ),
     title: 'Curated Stays',
-    description: "From intimate boutique hotels to private villas — we only recommend places we'd stay ourselves.",
+    description: "From intimate boutique hotels to private villas, we only recommend places we'd stay ourselves.",
   },
   {
     icon: (
@@ -33,7 +33,7 @@ const services = [
       </svg>
     ),
     title: '24/7 Concierge',
-    description: "From wheels-up to touchdown, we're in your corner. Flight changes, last-minute pivots — handled.",
+    description: "From wheels-up to touchdown, we're in your corner. We handle the flight changes and the last-minute pivots.",
   },
 ]
 

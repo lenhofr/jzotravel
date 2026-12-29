@@ -155,6 +155,21 @@ function readPost(file, errors) {
     );
   }
 
+  // Optional: Decap writes an empty string when an editor leaves it blank.
+  let updated;
+  if (data.updated !== undefined && data.updated !== null && data.updated !== "") {
+    updated = normaliseDate(data.updated);
+    if (!updated) {
+      errors.push(
+        `${file}: 'updated' must be an ISO calendar date, e.g. "2026-03-12" (got ${JSON.stringify(
+          data.updated,
+        )}), or left out.`,
+      );
+    } else if (date && updated < date) {
+      errors.push(`${file}: 'updated' (${updated}) is before 'date' (${date}).`);
+    }
+  }
+
   // Optional: falls back to a generic line in BlogPost.tsx when absent.
   let cta;
   if (data.cta !== undefined && data.cta !== null && String(data.cta).trim() !== "") {
@@ -198,6 +213,7 @@ function readPost(file, errors) {
     image,
     imageAlt,
     body,
+    ...(updated ? { updated } : {}),
     ...(cta ? { cta } : {}),
     draft: data.draft === true,
     file,
@@ -287,7 +303,7 @@ function main() {
 
   // Only the fields the site renders reach the bundle; draft and file are
   // build-time bookkeeping.
-  const output = published.map(({ title, slug, date, tag, excerpt, image, imageAlt, body, cta }) => ({
+  const output = published.map(({ title, slug, date, updated, tag, excerpt, image, imageAlt, body, cta }) => ({
     title,
     slug,
     date,
@@ -295,6 +311,7 @@ function main() {
     excerpt,
     image,
     imageAlt,
+    ...(updated ? { updated } : {}),
     ...(cta ? { cta } : {}),
     body,
   }));

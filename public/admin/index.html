@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The admin UI is not site content and should never be indexed. -->
     <meta name="robots" content="noindex, nofollow" />
-    <title>Content admin — JZO Travel</title>
+    <title>Content admin | JZO Travel</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   </head>
@@ -139,8 +139,10 @@
                   ),
                   h(
                     "p",
-                    { className: "text-white/60 text-sm mt-3" },
-                    formatPostDate(get("date")),
+                    { className: "text-white/80 text-sm mt-3" },
+                    "By Matt Cuntz · Published " +
+                      formatPostDate(get("date")) +
+                      (get("updated") ? " · Last updated " + formatPostDate(get("updated")) : ""),
                   ),
                 ),
               ),
@@ -161,7 +163,7 @@
                   "p",
                   { className: "text-slate-500" },
                   get("cta") ||
-                    "Let us plan your next itinerary — every detail handled.",
+                    "Let us plan your next itinerary, with every detail handled.",
                 ),
               ),
             ),

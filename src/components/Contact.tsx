@@ -7,8 +7,7 @@ export default function Contact() {
           Ready to Start<br />Your Next Chapter?
         </h2>
         <p className="text-slate-400 text-lg leading-relaxed mb-10">
-          Every great journey starts with a conversation. Tell us where you've always wanted to go —
-          we'll handle everything else.
+          Tell us where you've always wanted to go, and we'll handle everything else.
         </p>
         <a
           href="https://secure.foratravel.com/intake/dzqwAD2mHi"
